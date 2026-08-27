@@ -126,6 +126,11 @@ export const textos = {
     },
   },
 
+  certificaciones: {
+    verificar: { es: 'Verificar', en: 'Verify' },
+    otros: { es: 'Otros cursos y formaciones', en: 'Other courses and tracks' },
+  },
+
   contacto: {
     intro: {
       es: '¿Tenés un desafío por delante? Ya sea para una oportunidad laboral o para explorar cómo sumar valor a tu idea, hablemos.',

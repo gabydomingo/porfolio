@@ -1,0 +1,11 @@
+Poné acá las imágenes de las credenciales, con estos nombres exactos.
+Formato PNG o JPG. Cuadradas si son badges, apaisadas si son certificados:
+el sitio usa object-contain, así que no se recorta ninguna.
+
+  ibm-python-data-science.png     <- Credly, botón "Download badge"
+  google-advanced-data-analytics.png
+  aws-cloud-fundamentals.png
+  uade-tecnicatura.png            <- opcional, si tenés algo
+
+Cuando estén, hay que sacarles el null al campo "imagen" en
+src/data/certificaciones.js. Este archivo se puede borrar después.
