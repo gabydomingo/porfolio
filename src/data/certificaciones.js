@@ -46,9 +46,9 @@ export const principales = [
     sigla: 'AWS',
     bg: '#FDF0E0',
     fg: '#C77A1F',
-    nombre: 'AWS Cloud Fundamentals',
-    organizacion: 'Codigo Facilito',
-    imagen: null,
+    nombre: { es: 'Fundamentos de AWS', en: 'AWS Fundamentals' },
+    organizacion: 'Código Facilito',
+    imagen: '/certificados/aws-fundamentos.png',
     verificar: null,
   },
 ];
