@@ -2,23 +2,25 @@ import { cursos, principales } from '../data/certificaciones';
 import { t, textos } from '../data/textos';
 
 // object-contain y no cover: un certificado recortado pierde justo el nombre.
-// La ficha de color queda como respaldo mientras no esté la imagen.
-function Insignia({ cert, idioma }) {
-  if (!cert.imagen) {
+// Las proporciones van de 1.29 a 1.43, así que en un hueco 4:3 entran todos
+// con apenas un margen y ninguno se corta.
+function Certificado({ imagen, alt, sigla, bg, fg, clase }) {
+  if (!imagen) {
     return (
       <span
-        className="font-display flex h-28 w-28 flex-none items-center justify-center rounded-2xl text-[15px] font-extrabold"
-        style={{ background: cert.bg, color: cert.fg }}
+        className={`font-display flex items-center justify-center rounded-xl text-[15px] font-extrabold ${clase}`}
+        style={{ background: bg, color: fg }}
       >
-        {cert.sigla}
+        {sigla}
       </span>
     );
   }
   return (
     <img
-      src={cert.imagen}
-      alt={t(cert.nombre, idioma)}
-      className="h-28 w-28 flex-none rounded-2xl bg-tagbg object-contain p-2"
+      src={imagen}
+      alt={alt}
+      loading="lazy"
+      className={`rounded-xl bg-tagbg object-contain ${clase}`}
     />
   );
 }
@@ -34,9 +36,16 @@ export default function Certificaciones({ idioma }) {
         {principales.map((c) => (
           <div
             key={c.id}
-            className="reveal flex items-center gap-[18px] rounded-2xl bg-surf p-5 shadow-soft"
+            className="reveal flex items-center gap-4 rounded-2xl bg-surf p-4 shadow-soft"
           >
-            <Insignia cert={c} idioma={idioma} />
+            <Certificado
+              imagen={c.imagen}
+              alt={t(c.nombre, idioma)}
+              sigla={c.sigla}
+              bg={c.bg}
+              fg={c.fg}
+              clase="h-[84px] w-[112px] flex-none"
+            />
             <div className="flex flex-col gap-[3px]">
               <span className="text-[15px] leading-[1.35] font-semibold">
                 {t(c.nombre, idioma)}
@@ -59,23 +68,36 @@ export default function Certificaciones({ idioma }) {
         ))}
       </div>
 
-      <div className="reveal flex flex-col gap-3">
-        <h3 className="font-display m-0 text-[15px] font-bold tracking-[-0.01em] text-sec">
+      <div className="flex flex-col gap-4">
+        <h3 className="reveal font-display m-0 text-[15px] font-bold tracking-[-0.01em] text-sec">
           {t(textos.certificaciones.otros, idioma)}
         </h3>
-        <div className="flex flex-col gap-[6px]">
+
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-4">
           {cursos.map((c) => (
             <a
               key={c.id}
               href={c.verificar}
               target="_blank"
               rel="noopener"
-              className="boton flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl px-[14px] py-[10px] transition-colors duration-200 hover:bg-viosoft"
+              className="boton pcard reveal flex flex-col gap-[10px] rounded-2xl bg-surf p-3 shadow-soft transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-1 hover:shadow-card"
             >
-              <span className="text-[14px] font-semibold">{c.nombre}</span>
-              <span className="text-[12.5px] text-sec">
-                {c.organizacion} · {t(c.detalle, idioma)}
-              </span>
+              <Certificado
+                imagen={c.imagen}
+                alt={c.nombre}
+                sigla="Alura"
+                bg="#E6EBF5"
+                fg="#5B5B6B"
+                clase="aspect-[4/3] w-full"
+              />
+              <div className="flex flex-col gap-[2px] px-1 pb-1">
+                <span className="text-[13px] leading-[1.35] font-semibold">
+                  {c.nombre}
+                </span>
+                <span className="text-[11.5px] text-sec">
+                  {c.organizacion} · {t(c.detalle, idioma)}
+                </span>
+              </div>
             </a>
           ))}
         </div>

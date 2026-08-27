@@ -1,8 +1,8 @@
-// Dos niveles. Las principales van con su badge visible; los cursos sueltos
-// van en una lista compacta abajo para que no le compitan en peso.
+// Dos niveles. Arriba las credenciales principales; abajo los cursos sueltos,
+// con su certificado a la vista pero en tamaño chico para que no compitan.
 //
 // bg y fg son los colores de cada institución y no dependen del tema: se usan
-// para la ficha de respaldo mientras no esté la imagen del badge.
+// para la ficha de respaldo cuando no hay imagen del certificado.
 export const principales = [
   {
     id: 'uade',
@@ -37,7 +37,7 @@ export const principales = [
     fg: '#0F62FE',
     nombre: 'Python for Data Science',
     organizacion: 'IBM',
-    imagen: null,
+    imagen: '/certificados/ibm-python-data-science.png',
     verificar:
       'https://www.credly.com/badges/9f93b5c9-a014-4631-996e-ee0af9a0e364',
   },
@@ -53,14 +53,34 @@ export const principales = [
   },
 ];
 
-// Los nombres de curso son títulos propios y no se traducen.
+// Los nombres de curso son títulos propios y no se traducen. Los dos de
+// Coursera van primero: son los cursos aprobados del programa de Google.
 export const cursos = [
+  {
+    id: 'google-foundations',
+    nombre: 'Foundations of Data Science',
+    organizacion: 'Google · Coursera',
+    detalle: { es: 'Curso · abr 2026', en: 'Course · Apr 2026' },
+    imagen: '/certificados/google-foundations-data-science.png',
+    verificar:
+      'https://www.coursera.org/account/accomplishments/verify/4S9ARTHDQA94',
+  },
+  {
+    id: 'google-go-beyond',
+    nombre: 'Go Beyond the Numbers: Translate Data into Insights',
+    organizacion: 'Google · Coursera',
+    detalle: { es: 'Curso · may 2026', en: 'Course · May 2026' },
+    imagen: '/certificados/google-go-beyond-numbers.png',
+    verificar:
+      'https://www.coursera.org/account/accomplishments/verify/0Z6ZS8161LYG',
+  },
   {
     id: 'alura-python-ds',
     nombre:
       'Python para Data Science: trabajar con funciones, estructuras de datos y excepciones',
     organizacion: 'Alura',
     detalle: { es: 'Curso · 8 h', en: 'Course · 8 h' },
+    imagen: '/certificados/alura-python-data-science.png',
     verificar:
       'https://app.aluracursos.com/user/domingogaby8/course/python-data-science-trabajar-funciones-estructuras-datos-excepciones/certificate',
   },
@@ -72,22 +92,16 @@ export const cursos = [
       es: 'Formación · 3 cursos · 24 h',
       en: 'Track · 3 courses · 24 h',
     },
+    imagen: '/certificados/alura-logica-javascript.png',
     verificar:
       'https://app.aluracursos.com/user/domingogaby8/degree-programacion-primeros-pasos-15697/certificate',
-  },
-  {
-    id: 'alura-logica-funciones',
-    nombre: 'Lógica de programación: explorar funciones y listas',
-    organizacion: 'Alura · Oracle ONE',
-    detalle: { es: 'Curso · 8 h', en: 'Course · 8 h' },
-    verificar:
-      'https://app.aluracursos.com/user/domingogaby8/course/logica-programacion-explorar-funciones-listas/certificate',
   },
   {
     id: 'alura-git',
     nombre: 'Git y GitHub: repositorio, commit y versiones',
     organizacion: 'Alura · Oracle ONE',
     detalle: { es: 'Curso · 6 h', en: 'Course · 6 h' },
+    imagen: '/certificados/alura-git-github.png',
     verificar:
       'https://app.aluracursos.com/user/domingogaby8/course/git-github-repositorio-commit-versiones/certificate',
   },
@@ -99,7 +113,17 @@ export const cursos = [
       es: 'Formación · 4 cursos · 35 h',
       en: 'Track · 4 courses · 35 h',
     },
+    imagen: '/certificados/alura-desarrollo-personal.png',
     verificar:
       'https://app.aluracursos.com/user/domingogaby8/degree-desarrollo-personal-grupo8-one-15913/certificate',
+  },
+  {
+    id: 'alura-logica-funciones',
+    nombre: 'Lógica de programación: explorar funciones y listas',
+    organizacion: 'Alura · Oracle ONE',
+    detalle: { es: 'Curso · 8 h', en: 'Course · 8 h' },
+    imagen: null,
+    verificar:
+      'https://app.aluracursos.com/user/domingogaby8/course/logica-programacion-explorar-funciones-listas/certificate',
   },
 ];
