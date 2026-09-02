@@ -75,6 +75,15 @@ export const cursos = [
       'https://www.coursera.org/account/accomplishments/verify/0Z6ZS8161LYG',
   },
   {
+    id: 'google-power-statistics',
+    nombre: 'The Power of Statistics',
+    organizacion: 'Google · Coursera',
+    detalle: { es: 'Curso · sep 2026', en: 'Course · Sep 2026' },
+    imagen: '/certificados/google-power-of-statistics.png',
+    verificar:
+      'https://www.coursera.org/account/accomplishments/verify/5WX8SDBAO6L1',
+  },
+  {
     id: 'alura-python-ds',
     nombre:
       'Python para Data Science: trabajar con funciones, estructuras de datos y excepciones',
