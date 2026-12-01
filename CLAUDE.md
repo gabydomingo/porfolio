@@ -37,7 +37,8 @@ todos los íconos como SVG inline. Es una decisión tomada, no un olvido.
 ## Estructura de destino
 
 ```
-index.html               -> fuentes, script de tema y meta tags
+index.html               -> fuentes, script de tema y meta tags en español
+en/index.html            -> la misma página con lang y meta tags en inglés
 .gitattributes           -> normaliza los saltos de línea a LF
 src/
   components/
@@ -179,7 +180,8 @@ así que la base es la móvil y `sm:` restaura los valores de la referencia—, 
 `whitespace-nowrap` y `shrink-0` para que nada se corte, y `overflow-x-auto`
 con la barra oculta como reserva por debajo de 357px. En móvil el padding
 horizontal baja a 6px y el vertical sube a 12px, así el enlace queda en 44px de
-alto táctil. El total baja a 337px.
+alto táctil. El total baja a 337px (333px desde que el toggle de idioma es una
+bandera).
 
 El toggle queda en 44px de alto pero 32px de ancho: llevarlo a 44x44 suma 12px
 y empuja el nav a 349px, que rompe los 360px de un Galaxy S8 o un iPhone 12
@@ -203,24 +205,33 @@ el del hero y los tres de Sobre mí.
 
 `useIdioma` se llama una sola vez en `App` y el idioma baja como prop, igual que
 `isDark`. No hace falta un Context: `App` renderiza las nueve secciones
-directamente, sin anidamiento que atravesar. La clave es `gd-lang`, el default
-es español y no se mira `navigator.language`, por el mismo criterio con el que
-se ignora `prefers-color-scheme`: el público principal es Argentina y LATAM, y
-un visitante con el navegador en inglés igual entra en español. El `lang` de
-`<html>` se fija desde el script inline antes de pintar y lo mantiene
-sincronizado el `useEffect` del hook.
+directamente, sin anidamiento que atravesar.
+
+**El idioma sale de la URL**, no de `localStorage`: `/` es la versión en
+español y `/en/` la versión en inglés. Así cada link que se comparte abre
+siempre en su idioma, sin depender de lo que haya elegido antes quien lo
+recibe. `vite.config.js` arma dos páginas —`index.html` y `en/index.html`— que
+comparten el mismo bundle; cada HTML trae su `lang`, sus meta tags y
+`hreflang` cruzado, y el hook solo mira si el `pathname` empieza con `/en`. No
+hay ruteo: son dos archivos estáticos, y cambiar de idioma es un enlace común
+con recarga completa. La clave vieja `gd-lang` ya no se lee. Tampoco se mira
+`navigator.language`, por el mismo criterio con el que se ignora
+`prefers-color-scheme`: el público principal es Argentina y LATAM.
+
+En el nav, el cambio de idioma es una bandera dibujada en SVG —Windows no
+tiene emojis de banderas y muestra las letras— y es la del idioma **al que se
+pasa**, no la del actual. Ocupa el mismo hueco de 32px que el viejo botón
+`EN`/`ES`, así que el nav no crece: mide 333px a 360 de viewport.
 
 En el nav, `Tecnologías` pasó a `Stack` para que entre el botón de idioma en
 360px sin volver a partirse en dos líneas. Es además la etiqueta que mejor
 describe la sección, que se llama "Stack técnico".
 
-**Limitación asumida: los meta tags quedan siempre en español.** LinkedIn,
-Twitter y WhatsApp no ejecutan JavaScript, así que leen el `index.html` estático
-y nunca ven la traducción. La tarjeta de compartido y el snippet de Google van a
-estar en español pase lo que pase. La única solución real es tener dos URLs,
-`/` y `/en`, con dos HTML y `hreflang` cruzado; se descartó porque reintroduce
-el ruteo que sacamos a propósito. Si alguna vez hay que buscar tráfico en
-inglés, ese es el camino y nada de lo hecho lo bloquea.
+**Meta tags por idioma.** LinkedIn, Twitter y WhatsApp no ejecutan JavaScript:
+leen el HTML estático. Con las dos páginas, el link a `/en/` muestra título y
+descripción en inglés y el de `/` en español. La imagen de compartido es la
+misma para las dos. Si se cambia un texto de los meta tags, hay que tocar los
+dos HTML.
 
 **Etiquetas de tecnología.** `Tag.jsx` tiene tres variantes con nombre
 —`tarjeta`, `suave` y `mini`—, que son las tres combinaciones de tamaño y fondo
