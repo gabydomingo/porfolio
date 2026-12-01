@@ -9,6 +9,7 @@ export const grupos = [
       'NumPy',
       'scikit-learn',
       'XGBoost',
+      'LightGBM',
       'Random Forest',
       'Isolation Forest',
       'SARIMA',
@@ -21,6 +22,8 @@ export const grupos = [
     tags: [
       'SQL',
       'PostgreSQL',
+      'DuckDB',
+      'dbt',
       'PySpark',
       'AWS S3',
       'BigQuery',
