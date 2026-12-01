@@ -13,7 +13,7 @@ import useTheme from './hooks/useTheme';
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme();
-  const { idioma, alternarIdioma } = useIdioma();
+  const { idioma } = useIdioma();
   useReveal();
 
   return (
@@ -22,7 +22,6 @@ export default function App() {
         isDark={isDark}
         toggleTheme={toggleTheme}
         idioma={idioma}
-        alternarIdioma={alternarIdioma}
       />
       <Hero isDark={isDark} idioma={idioma} />
       <main className="flex flex-col gap-[110px] px-6 pt-10 pb-[90px]">

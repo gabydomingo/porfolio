@@ -1,4 +1,5 @@
 import { t, textos } from '../data/textos';
+import { urlDe } from '../hooks/useIdioma';
 
 const enlaces = [
   { href: '#proyectos', texto: textos.nav.proyectos },
@@ -7,7 +8,30 @@ const enlaces = [
   { href: '#contacto', texto: textos.nav.contacto },
 ];
 
-export default function Nav({ isDark, toggleTheme, idioma, alternarIdioma }) {
+// La bandera es la del idioma al que se pasa, no la del actual. Dibujadas en
+// SVG porque Windows no tiene emojis de banderas: muestra las letras AR y US.
+const banderas = {
+  es: (
+    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+      <rect width="20" height="14" fill="#74ACDF" />
+      <rect y="4.67" width="20" height="4.67" fill="#fff" />
+      <circle cx="10" cy="7" r="1.6" fill="#F6B40E" />
+    </svg>
+  ),
+  en: (
+    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+      <rect width="20" height="14" fill="#fff" />
+      {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+        <rect key={i} y={(i * 14) / 13} width="20" height={14 / 13} fill="#B22234" />
+      ))}
+      <rect width="9" height={(7 * 14) / 13} fill="#3C3B6E" />
+    </svg>
+  ),
+};
+
+export default function Nav({ isDark, toggleTheme, idioma }) {
+  const otro = idioma === 'es' ? 'en' : 'es';
+
   return (
     <nav className="nav-pill fixed top-[14px] left-1/2 z-50 flex max-w-[calc(100vw-20px)] -translate-x-1/2 items-center gap-0 overflow-x-auto rounded-full px-1.5 py-1.5 shadow-soft sm:gap-[2px] sm:px-[10px] sm:py-[6px]">
       {enlaces.map((e) => (
@@ -53,14 +77,17 @@ export default function Nav({ isDark, toggleTheme, idioma, alternarIdioma }) {
           </svg>
         )}
       </button>
-      <button
-        type="button"
-        onClick={alternarIdioma}
-        aria-label={idioma === 'es' ? 'Switch to English' : 'Cambiar a español'}
-        className="flex h-11 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-[11px] font-semibold text-txt hover:bg-viosoft sm:h-8"
+      <a
+        href={urlDe[otro]}
+        hrefLang={otro}
+        aria-label={otro === 'en' ? 'English version' : 'Versión en español'}
+        title={otro === 'en' ? 'English version' : 'Versión en español'}
+        className="boton flex h-11 w-8 shrink-0 items-center justify-center rounded-full hover:bg-viosoft sm:h-8"
       >
-        {idioma === 'es' ? 'EN' : 'ES'}
-      </button>
+        <span className="flex overflow-hidden rounded-[3px] ring-1 ring-black/15">
+          {banderas[otro]}
+        </span>
+      </a>
     </nav>
   );
 }

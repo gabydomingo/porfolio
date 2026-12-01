@@ -1,34 +1,16 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 
-const CLAVE = 'gd-lang';
+// El idioma sale de la URL: / es la versión en español y /en/ la versión en
+// inglés. Cada una tiene su propio HTML con sus meta tags, así que el link que
+// se comparte ya dice en qué idioma se abre. No se mira navigator.language: el
+// público principal es Argentina y LATAM.
+export const urlDe = { es: '/', en: '/en/' };
 
-// Mismo criterio que useTheme: el default es fijo y no se mira
-// navigator.language. El público principal es Argentina y LATAM, así que un
-// visitante con el navegador en inglés igual entra en español.
-function leerIdiomaGuardado() {
-  try {
-    return localStorage.getItem(CLAVE) === 'en' ? 'en' : 'es';
-  } catch {
-    return 'es';
-  }
+function idiomaDeLaUrl() {
+  return window.location.pathname.startsWith('/en') ? 'en' : 'es';
 }
 
 export default function useIdioma() {
-  const [idioma, setIdioma] = useState(leerIdiomaGuardado);
-
-  useEffect(() => {
-    document.documentElement.lang = idioma;
-    try {
-      localStorage.setItem(CLAVE, idioma);
-    } catch {
-      // Storage bloqueado: el idioma vale solo para esta sesión.
-    }
-  }, [idioma]);
-
-  const alternarIdioma = useCallback(
-    () => setIdioma((actual) => (actual === 'en' ? 'es' : 'en')),
-    [],
-  );
-
-  return { idioma, alternarIdioma };
+  const [idioma] = useState(idiomaDeLaUrl);
+  return { idioma };
 }
