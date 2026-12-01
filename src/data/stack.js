@@ -21,6 +21,7 @@ export const grupos = [
     titulo: { es: 'Ingeniería de datos', en: 'Data engineering' },
     tags: [
       'SQL',
+      'APIs REST',
       'PostgreSQL',
       'DuckDB',
       'dbt',

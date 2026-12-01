@@ -12,6 +12,7 @@ export const tecnologias = {
   statsmodels: '#3F51B5',
 
   SQL: '#E38C00',
+  'APIs REST': '#5B8DEF',
   PostgreSQL: '#336791',
   DuckDB: '#FFF000',
   dbt: '#FF694A',
