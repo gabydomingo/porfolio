@@ -40,7 +40,7 @@ export const principales = [
       en: 'Google Ads Search Certification',
     },
     organizacion: 'Google · Skillshop',
-    imagen: null,
+    imagen: '/certificados/google-ads-busqueda.png',
     verificar:
       'https://skillshop.credential.net/d38eccb2-71f8-497a-96c8-7d64c4e984f7',
   },
@@ -54,7 +54,7 @@ export const principales = [
       en: 'Google Ads Display Certification',
     },
     organizacion: 'Google · Skillshop',
-    imagen: null,
+    imagen: '/certificados/google-ads-display.png',
     verificar:
       'https://skillshop.credential.net/e096ee7c-3c33-46d3-824f-7bbee96a240e',
   },
