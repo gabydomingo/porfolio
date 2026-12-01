@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel Domingo — Data Analyst</title>
+
+    <!-- Las etiquetas de compartido van primero a propósito. LinkedIn pide el
+         HTML por rangos y responde 206: con og:image más abajo, después del
+         link de fuentes y de las descripciones largas, no llegaba a leerlo.
+         El ?v= es para que no reuse la miniatura que ya tenía cacheada -->
+    <meta
+      property="og:image"
+      content="https://gabrieldomingo.vercel.app/og-image.png?v=2"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gabrieldomingo.vercel.app/en/" />
+    <meta property="og:title" content="Gabriel Domingo — Data Analyst" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://gabrieldomingo.vercel.app/og-image.png?v=2"
+    />
+    <meta name="twitter:title" content="Gabriel Domingo — Data Analyst" />
+
+    <meta
+      name="description"
+      content="Data analyst and developer based in Buenos Aires. I build end-to-end data pipelines: I extract, process, model and ship the result running in the cloud."
+    />
+    <meta
+      property="og:description"
+      content="Data analyst and developer based in Buenos Aires. I build end-to-end data pipelines: I extract, process, model and ship the result running in the cloud."
+    />
+    <meta
+      name="twitter:description"
+      content="Data analyst and developer based in Buenos Aires. I build end-to-end data pipelines: I extract, process, model and ship the result running in the cloud."
+    />
+    <meta name="author" content="Gabriel Domingo" />
+
+    <link rel="canonical" href="https://gabrieldomingo.vercel.app/en/" />
+    <link rel="alternate" hreflang="es" href="https://gabrieldomingo.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://gabrieldomingo.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://gabrieldomingo.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Igual que en el index.html de la raíz. Este es el HTML de la versión en
+      // inglés: comparte el bundle y solo cambian el lang y los meta tags
+      (function () {
+        var tema = null;
+        try {
+          tema = localStorage.getItem('gd-theme');
+        } catch (e) {}
+        if (tema !== 'light') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

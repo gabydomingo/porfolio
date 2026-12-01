@@ -20,6 +20,7 @@
     <meta property="og:url" content="https://gabrieldomingo.vercel.app/" />
     <meta property="og:title" content="Gabriel Domingo — Analista de datos" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
@@ -41,6 +42,10 @@
     />
     <meta name="author" content="Gabriel Domingo" />
 
+    <link rel="canonical" href="https://gabrieldomingo.vercel.app/" />
+    <link rel="alternate" hreflang="es" href="https://gabrieldomingo.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://gabrieldomingo.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://gabrieldomingo.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
@@ -48,17 +53,15 @@
       rel="stylesheet"
     />
     <script>
-      // Antes de la primera pintura. El tema por defecto es oscuro y el idioma
-      // español: solo cambian si el visitante los eligió antes
+      // Antes de la primera pintura. El tema por defecto es oscuro: solo cambia
+      // si el visitante eligió el claro antes. El idioma no se lee acá: lo
+      // define la URL, y este HTML ya es el de la versión en español
       (function () {
         var tema = null;
-        var idioma = null;
         try {
           tema = localStorage.getItem('gd-theme');
-          idioma = localStorage.getItem('gd-lang');
         } catch (e) {}
         if (tema !== 'light') document.documentElement.classList.add('dark');
-        if (idioma === 'en') document.documentElement.lang = 'en';
       })();
     </script>
   </head>
