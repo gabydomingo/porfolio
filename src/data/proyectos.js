@@ -1,6 +1,64 @@
 // Las tecnologías se nombran, no se pintan: el color sale de tecnologias.js.
 export const destacados = [
   {
+    id: 'gondola',
+    titulo: {
+      es: 'Efecto Góndola: del precio mayorista a la góndola',
+      en: 'Efecto Góndola: from wholesale prices to the shelf',
+    },
+    imagen: '/proyectos/efecto-gondola.png',
+    placeholder: {
+      es: 'Captura del tablero de Efecto Góndola',
+      en: 'Efecto Góndola dashboard screenshot',
+    },
+    problema: {
+      es: 'Cuando sube el precio mayorista de un rubro, ¿cuánto de esa suba termina llegando al precio que paga la gente, y en cuántos meses? Nadie lo publica abierto, y la respuesta cambia por rubro y por región.',
+      en: 'When wholesale prices rise, how much of that increase reaches the shelf, and how many months does it take? Nobody publishes it openly, and the answer changes by category and by region.',
+    },
+    datos: {
+      es: 'La API del INDEC: 235.683 filas de IPC desde 2016 y 236.062 de precios mayoristas desde 2015, unos 120 meses por serie. Los dos índices no se cruzan solos, así que armé una tabla de correspondencia CIIU ↔ COICOP de 19 rubros cruzables sobre 6 regiones. Se suma el BCRA —dólar mayorista y expectativas del REM— como variable adelantada.',
+      en: "Argentina's INDEC API: 235,683 rows of consumer price index since 2016 and 236,062 of wholesale prices since 2015, around 120 months per series. The two indices don't map onto each other, so I built a CIIU ↔ COICOP correspondence table covering 19 categories across 6 regions. Central bank data —the wholesale dollar rate and inflation expectations— comes in as a leading variable.",
+    },
+    solucion: {
+      es: 'GitHub Actions baja la API todos los días y guarda cada versión en Parquet solo si el contenido cambió, así queda el historial de las revisiones que el INDEC no publica. DuckDB y dbt arman el warehouse con tests de calidad, incluido uno que recalcula la variación mensual y la compara contra la publicada. El traslado se mide con rezagos distribuidos sobre precios relativos, con Benjamini-Hochberg sobre 132 pruebas, y un VAR en cadena productor → industria → góndola. El pronóstico combina un modelo autorregresivo con LightGBM. La página en Next.js se republica sola.',
+      en: 'GitHub Actions hits the API daily and stores each version as Parquet only when the content changed, which builds the revision history INDEC never publishes. DuckDB and dbt form the warehouse with data quality tests, including one that recomputes monthly variation and checks it against the published figure. Pass-through is measured with distributed lags over relative prices, with Benjamini-Hochberg across 132 tests, plus a producer → industry → shelf VAR. The forecast combines an autoregressive model with LightGBM. The Next.js site redeploys itself.',
+    },
+    resultado: {
+      titular: {
+        es: 'Error de 2,46% contra 3,21% de repetir el mes anterior',
+        en: '2.46% error vs. 3.21% for repeating last month',
+      },
+      detalle: {
+        es: 'Un 23% menos de error que el baseline (p = 0,002), con bandas de 80% y 90% que cubren lo que prometen. Del traslado, 75 de 132 relaciones resultaron significativas y el 60% llega en el mismo mes. El hallazgo que más me costó fue de método: mi primera versión daba intervalos del 95% que en realidad cubrían el 84%, y lo detecté recién al validarla con Monte Carlo.',
+        en: '23% less error than the baseline (p = 0.002), with 80% and 90% bands that cover what they promise. On pass-through, 75 of 132 relationships came out significant and 60% lands in the same month. The finding that cost me most was methodological: my first version produced 95% intervals that actually covered 84%, and I only caught it by validating with Monte Carlo.',
+      },
+    },
+    tags: [
+      'Python',
+      'DuckDB',
+      'dbt',
+      'GitHub Actions',
+      'Parquet',
+      'pandas',
+      'statsmodels',
+      'LightGBM',
+      'Next.js',
+      'TypeScript',
+      'Vercel',
+    ],
+    enlaces: [
+      {
+        texto: { es: 'Ver el tablero', en: 'View the dashboard' },
+        href: 'https://efectogondola.vercel.app/',
+        principal: true,
+      },
+      {
+        texto: { es: 'Código', en: 'Code' },
+        href: 'https://github.com/gabydomingo/monitor-de-traslado',
+      },
+    ],
+  },
+  {
     id: 'f1',
     titulo: {
       es: 'Plataforma de estrategia y telemetría de Fórmula 1',

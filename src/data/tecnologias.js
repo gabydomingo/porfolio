@@ -5,6 +5,7 @@ export const tecnologias = {
   NumPy: '#4DABCF',
   'scikit-learn': '#F7931E',
   XGBoost: '#189FDD',
+  LightGBM: '#9ACD32',
   'Random Forest': '#2E7D32',
   'Isolation Forest': '#7CB342',
   SARIMA: '#3F51B5',
@@ -12,6 +13,8 @@ export const tecnologias = {
 
   SQL: '#E38C00',
   PostgreSQL: '#336791',
+  DuckDB: '#FFF000',
+  dbt: '#FF694A',
   PySpark: '#E25A1C',
   'AWS S3': '#569A31',
   BigQuery: '#4285F4',
