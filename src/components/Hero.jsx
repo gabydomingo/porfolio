@@ -2,10 +2,14 @@ import ThermalCanvas from './ThermalCanvas';
 import useCounter from '../hooks/useCounter';
 import { t, textos } from '../data/textos';
 
+// 44M = 37M de telemetría F1 + 6,29M de grilla oceánica + 472k del INDEC.
+// Modelos: XGBoost, Isolation Forest, SARIMA, Random Forest, ARX y LightGBM.
+// Apps: los tableros de F1, del detector y de Efecto Góndola, las tres
+// inmobiliarias y este portfolio.
 const metricas = [
-  { valor: 43, sufijo: 'M', etiqueta: textos.metricas.registros },
-  { valor: 4, sufijo: '', etiqueta: textos.metricas.modelos },
-  { valor: 3, sufijo: '', etiqueta: textos.metricas.apps },
+  { valor: 44, sufijo: 'M', etiqueta: textos.metricas.registros },
+  { valor: 6, sufijo: '', etiqueta: textos.metricas.modelos },
+  { valor: 7, sufijo: '', etiqueta: textos.metricas.apps },
   { valor: 2, sufijo: '', etiqueta: textos.metricas.dashboards },
 ];
 
