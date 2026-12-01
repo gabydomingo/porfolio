@@ -31,6 +31,34 @@ export const principales = [
     verificar: null,
   },
   {
+    id: 'google-ads-busqueda',
+    sigla: 'G',
+    bg: '#E8F0FE',
+    fg: '#4285F4',
+    nombre: {
+      es: 'Certificación en Búsqueda de Google Ads',
+      en: 'Google Ads Search Certification',
+    },
+    organizacion: 'Google · Skillshop',
+    imagen: null,
+    verificar:
+      'https://skillshop.credential.net/d38eccb2-71f8-497a-96c8-7d64c4e984f7',
+  },
+  {
+    id: 'google-ads-display',
+    sigla: 'G',
+    bg: '#E8F0FE',
+    fg: '#4285F4',
+    nombre: {
+      es: 'Certificación en Display de Google Ads',
+      en: 'Google Ads Display Certification',
+    },
+    organizacion: 'Google · Skillshop',
+    imagen: null,
+    verificar:
+      'https://skillshop.credential.net/e096ee7c-3c33-46d3-824f-7bbee96a240e',
+  },
+  {
     id: 'ibm',
     sigla: 'IBM',
     bg: '#E6EBF5',
