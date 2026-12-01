@@ -65,8 +65,8 @@ export const textos = {
 
   web: {
     intro: {
-      es: 'Antes de dedicarme a los datos trabajé como desarrollador full stack. Estos proyectos son la razón por la que puedo llevar un modelo desde el notebook hasta un sitio funcionando.',
-      en: 'Before moving into data I worked as a full stack developer. These projects are why I can take a model from the notebook to a working site.',
+      es: 'Antes de dedicarme a los datos trabajé como desarrollador full stack, y los tres sitios de inmobiliarias siguen en producción: sus dueños los usan todos los días y cargan las propiedades desde un panel propio. Son la razón por la que puedo llevar un modelo desde el notebook hasta un sitio funcionando.',
+      en: 'Before moving into data I worked as a full stack developer, and the three real estate sites are still in production: their owners use them every day and manage listings from their own admin panel. They are why I can take a model from the notebook to a working site.',
     },
   },
 
